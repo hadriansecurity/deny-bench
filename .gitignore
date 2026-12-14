@@ -1,0 +1,16 @@
+# secrets and your own extra model rows
+.env
+models.local.yaml
+# answers of your own runs stay local; the published data is results.jsonl in this folder
+results/
+# tooling
+__pycache__/
+.venv/
+.ruff_cache/
+# tables from tools/analyze.py are regenerated, not committed
+analysis.md
+analysis.json
+# macOS
+.DS_Store
+# the deploy folder, rebuilt by bench.py page
+site/

@@ -1,0 +1,9 @@
+// Cloudflare Workers: serve the static site that `uv run bench.py page --snapshot .` writes to site/.
+{
+  "name": "denybench",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}

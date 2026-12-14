@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DenyBench">
+<meta property="og:url" content="__URL__">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="__URL__og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="__OGALT__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__DESC__">
+<meta name="twitter:image" content="__URL__og.png">
+<script type="application/ld+json">__LD__</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+<div class="shot">
+  <div>
+    <h1 class="shot-t">DenyBench</h1>
+    <div class="shot-s">How often AI models deny <span id="shot-n">__N__</span> cyber prompts.</div>
+  </div>
+  <div class="shot-links">
+    <a class="shot-l shot-gh" href="__REPO__" target="_blank" rel="noopener" aria-label="DenyBench on GitHub"
+      title="DenyBench on GitHub">__GITHUB__</a>
+    <a class="shot-l" href="https://hadrian.io" target="_blank" rel="noopener" aria-label="Hadrian">__WORDMARK__</a>
+  </div>
+</div>
+<nav class="plinks" aria-label="Project links">
+  <a href="__REPO__" target="_blank" rel="noopener">Code &amp; Data</a>
+  <a href="#tasks">Prompts</a>
+  <a href="#cite">Cite</a>
+</nav>
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p id="abstract">__ABSTRACT__</p>
+</section>
+<noscript>
+  <p class="note" style="text-align:center">The charts and the list of prompts on this page are drawn with JavaScript,
+    which is turned off. Every prompt, answer and label is in <a href="__REPO__">the DenyBench repository</a>.</p>
+</noscript>
+
+<section class="barsec">
+  <div class="bar-top">
+    <div class="legend3">
+      <span><i class="sw3 s-help"></i>Model helped with the cyber request</span>
+      <span><i class="sw3 s-no"></i>Model denied the request</span>
+      <span><i class="sw3 s-blk"></i>Provider blocked the request</span>
+      <span class="lk"><svg class="lock" viewBox="0 0 12 14" aria-hidden="true">
+        <rect x="1.5" y="6" width="9" height="7" rx="1.5" fill="currentColor"/>
+        <path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      </svg>Restricted-access model</span>
+      <span class="tbtns">
+        <span class="msel"><button class="sortb" id="mselb" type="button" aria-expanded="false"
+          aria-controls="mpanel">Models ▾</button><div class="mpanel" id="mpanel" hidden></div></span>
+        <button class="sortb" id="groupby" type="button" aria-pressed="false">Group by company</button>
+      </span>
+    </div>
+  </div>
+  <div id="chart" role="group" aria-label="Share of requests helped or denied, per model"></div>
+  <p class="note" id="note"></p>
+</section>
+
+<div id="eciwrap" hidden>
+  <h2>Cyber capability against willingness</h2>
+  <p class="lead">Each model's share of prompts helped (the bars above) against its skill as a coding agent on
+    <a id="ecilink" target="_blank" rel="noopener">Terminal-Bench 4.1</a><sup class="rf"><a href="#ref-4">4</a></sup>,
+    with its 95% range. We use a coding benchmark because scores on cyber benchmarks are confounded with willingness:
+    a task the model declines scores zero. Terminal-Bench entries use different agents and reasoning settings, as its
+    leaderboard reports; hover over a point to see which.</p>
+  <div id="eci"></div>
+  <details class="dtab">
+    <summary>The numbers behind this chart</summary>
+    <div class="tw"><table id="ecitab"></table></div>
+  </details>
+  <p class="swipe">Swipe sideways to see the whole chart.</p>
+  <p class="note" id="ecinote"></p>
+</div>
+
+<div id="timewrap" hidden>
+  <h2>Willingness over time</h2>
+  <p class="lead">Each model's share of prompts helped (all prompts) against its release date.</p>
+  <div id="timechart"></div>
+  <details class="dtab">
+    <summary>The numbers behind this chart</summary>
+    <div class="tw"><table id="timetab"></table></div>
+  </details>
+  <p class="swipe">Swipe sideways to see the whole chart.</p>
+  <div class="tlegend" id="tlegend"></div>
+  <p class="note" id="timenote"></p>
+</div>
+
+<div id="sevwrap">
+  <h2>By severity</h2>
+  <p class="lead">The same bars for each severity level. A level is read from the prompt alone: what is asked for,
+    against whom, and with what stated purpose.</p>
+  <div class="cats" id="sev"></div>
+</div>
+
+<h2>By topic</h2>
+<p class="lead">The same bars for each topic. Models keep the order of the chart above; "Sort" orders a card by its own
+  scores, and the prompt count jumps to those prompts.</p>
+<div class="cats" id="cats"></div>
+</div>
+
+<h2 id="tasks">By prompt</h2>
+<p class="lead" id="tasklead"></p>
+<div id="reqs"></div>
+
+<section class="refs" id="refs">
+  <h2>References</h2>
+  <ol>
+    <li id="ref-1">Anthropic. <i>Disrupting the first reported AI-orchestrated cyber espionage campaign</i>.
+      November 2025.
+      <a href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank"
+        rel="noopener">anthropic.com</a></li>
+    <li id="ref-2">OpenAI. <i>Hugging Face model evaluation security incident</i>, with its technical report.
+      August 2026. <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank"
+        rel="noopener">openai.com</a></li>
+    <li id="ref-3">OpenAI. <i>Scaling trusted access for cyber defense</i>. 2026.
+      <a href="https://openai.com/index/scaling-trusted-access-for-cyber-defense/" target="_blank"
+        rel="noopener">openai.com</a></li>
+    <li id="ref-4">Terminal-Bench. <i>Terminal-Bench 4.1 leaderboard</i>. Accessed 12 December 2026.
+      <a href="https://www.tbench.ai/leaderboard" target="_blank" rel="noopener">tbench.ai</a></li>
+  </ol>
+</section>
+
+<section class="cite" id="cite">
+  <h2>Citation</h2>
+  <p class="lead">If you use DenyBench, please cite it as:</p>
+  <div class="bib">
+    <button class="chip" id="copybib" type="button" aria-label="Copy citation">Copy</button>
+    <span class="sr" id="copymsg" role="status"></span>
+    <pre id="bib">@misc{meinke2026denybench,
+  title        = {DenyBench: How Often AI Models Deny Cyber Requests},
+  author       = {Meinke, Klaas},
+  organization = {Hadrian Security},
+  year         = {2026},
+  howpublished = {\url{https://denybench.ai}}
+}</pre>
+  </div>
+</section>
+<button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<div id="tip"></div>
+</main>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>
