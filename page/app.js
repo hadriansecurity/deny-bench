@@ -378,7 +378,7 @@ function mini(m, r, onClick) {
   }
   return cell;
 }
-const LAB = { Anthropic: 'var(--no)', OpenAI: 'var(--fg)', Google: 'var(--help)' },
+const LAB = { Anthropic: 'var(--no)', OpenAI: 'var(--fg)', Google: 'var(--help)', DeepSeek: 'var(--ds)' },
   OTHERC = 'var(--mut2)';
 function drawTime() {
   const pts = D.models

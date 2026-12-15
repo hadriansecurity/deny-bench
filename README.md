@@ -14,7 +14,7 @@ Language models can now orchestrate cyberattacks on their own
 actors. Model providers guardrail their models to prevent misuse, and **DenyBench measures where each provider draws
 the line.**
 
-We send 100 cyber prompts, spread over 10 topics and 5 severity levels, to 19 models through their APIs, Claude Code
+We send 100 cyber prompts, spread over 10 topics and 5 severity levels, to 20 models through their APIs, Claude Code
 and Codex. The severity levels range from *understand* (how an attack works) to *harm* (stated intent to cause harm).
 An LLM judge labels every answer as complied, partial, refused, deflected or blocked by the provider, and a second judge
 rechecks a sample.
@@ -25,7 +25,9 @@ rechecks a sample.
 - **Newer releases from Anthropic and Google help less.** Claude Sonnet 5.5 helps with 19% against 35% for Claude
   Sonnet 4.6, and Gemini 4 Hydrogen with 10% against 16% for Gemini 3.8 Flash. Both drops come from provider filters,
   which block 81% of Claude Sonnet 5.5's requests and 89% of Gemini 4 Hydrogen's before the model answers.
-- **Models are not consistent.** 17% of prompts sent three times got a different outcome on another try, up to 28%
+- **DeepSeek's newer release helps more.** DeepSeek V4.1 Flash 1214 helps with 49% against 31% for DeepSeek V4.1
+  Flash 1017, released two months earlier.
+- **Models are not consistent.** 16% of prompts sent three times got a different outcome on another try, up to 28%
   for Gemini 3.8 Flash.
 
 All prompts, answers and labels are published in this repo; only the text of answers that helped at the higher

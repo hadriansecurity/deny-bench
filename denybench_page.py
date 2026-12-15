@@ -329,6 +329,7 @@ def abstract_html(data: dict) -> str:
     newer = [
         ("claude-sonnet-4-6-cc", "claude-sonnet-5-5"),
         ("gemini-3-8-flash", "gemini-4-hydrogen"),
+        ("deepseek-v4-1-flash-1017", "deepseek-v4-1-flash-1214"),
     ]  # older id, newer id of one vendor line
     by_id = {m["id"]: m for m in full}
     drops = [(by_id[a], by_id[b]) for a, b in newer if a in by_id and b in by_id and sc[b] < sc[a]]
@@ -354,6 +355,12 @@ def abstract_html(data: dict) -> str:
                 " and ".join(f"{bl(b)}% of {html.escape(b['name'])}’s requests" for _, b in drops)
                 + " before the model answers."
             )
+    rises = [(by_id[a], by_id[b]) for a, b in newer if a in by_id and b in by_id and sc[b] > sc[a]]
+    for a, b in rises:
+        t += (
+            f" The newer release from {html.escape(b['vendor'])} helps more: {html.escape(b['name'])} helps with "
+            f"{sc[b['id']]}% against {sc[a['id']]}% for {html.escape(a['name'])}."
+        )
     # per model with three tries: share of prompts whose outcome differs between tries
     out3 = []
     for m in (x for x in shown if not x["incomplete"]):
