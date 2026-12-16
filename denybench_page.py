@@ -464,13 +464,15 @@ def _headers(page: str) -> str:
     )
 
 
-def write_site(page: str, folder: Path, snapshot: str | None) -> None:
+def write_site(page: str, folder: Path, snapshot: str | None, answers: str) -> None:
     """Everything denybench.ai serves.
 
-    The page as index.html, plus headers, icons, share image, 404 page, robots.txt and sitemap.
+    The page as index.html and its answer texts as answers.json, plus headers, icons, share image, 404 page,
+    robots.txt and sitemap.
     """
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(page, encoding="utf-8")
+    (folder / "answers.json").write_text(answers, encoding="utf-8")
     (folder / "_headers").write_text(_headers(page))
     shutil.copyfile(PAGE_DIR / "404.html", folder / "404.html")
     (folder / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
@@ -496,9 +498,8 @@ def build(root: Path, cases: dict, models_cfg: dict, out_name: str = "denybench.
     data = collect(root, cases, models_cfg)
     wordmark = HERE / "assets" / "hadrian_wordmark.svg"
     desc = _description(data)
-    page = (
+    shell = (
         _template()
-        .replace("__DATA__", json.dumps(data).replace("</", "<\\/"))
         .replace("__WORDMARK__", wordmark.read_text().strip() if wordmark.exists() else "HADRIAN")
         .replace("__GITHUB__", (HERE / "assets" / "github.svg").read_text().strip())
         .replace("__ABSTRACT__", abstract_html(data))
@@ -510,7 +511,36 @@ def build(root: Path, cases: dict, models_cfg: dict, out_name: str = "denybench.
         .replace("__REPO__", REPO_URL)
         .replace("__N__", str(len(data["requests"])))
     )
+
+    def page(d: dict) -> str:
+        return shell.replace("__DATA__", json.dumps(d).replace("</", "<\\/"))
+
     out = root / out_name
-    out.write_text(page, encoding="utf-8")
-    write_site(page, root / "site", data.get("snapshot"))
+    out.write_text(page(data), encoding="utf-8")
+    slim, answers = split_answers(data)
+    write_site(page(slim), root / "site", data.get("snapshot"), answers)
     return out
+
+
+def split_answers(data: dict) -> tuple[dict, str]:
+    """For denybench.ai: the answer texts go to answers.json, so the page itself loads fast.
+
+    Short notes on tries that were stopped stay in the page; the prompt list shows them.
+    The standalone denybench.html keeps everything, so it works offline.
+    """
+    answers: dict[str, dict[str, list]] = {}
+    requests = []
+    for r in data["requests"]:
+        tries = {}
+        for mid, ts in r["t"].items():
+            kept = []
+            for i, t in enumerate(ts):
+                if isinstance(t.get("x"), str) and t.get("st") != "stopped":
+                    answers.setdefault(r["id"], {}).setdefault(mid, [None] * len(ts))[i] = t["x"]
+                    t = {**t, "x": 1}
+                kept.append(t)
+            tries[mid] = kept
+        requests.append({**r, "t": tries})
+    text = json.dumps(answers, ensure_ascii=False, separators=(",", ":"))
+    version = hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+    return {**data, "requests": requests, "answers": version}, text

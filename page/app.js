@@ -228,6 +228,12 @@ function row(m, a, small, extra, cat, fixed) {
   return r;
 }
 const BASE = D.requests;
+// On denybench.ai the answer texts are in answers.json, fetched once in the background (t.x is then 1).
+const ANSWERS = D.answers
+  ? fetch('answers.json?v=' + D.answers)
+      .then((res) => res.json())
+      .catch(() => null)
+  : null;
 const pass = (r) => !F.story || r.group === F.story;
 // "denied 1/3 times": counts over the tries of one request for one model
 function counts(r, mid) {
@@ -302,7 +308,13 @@ function detail(m, r) {
       el.appendChild(q);
     } else if (t.x) {
       const pre = document.createElement('pre');
-      pre.textContent = t.x;
+      if (t.x === 1) {
+        pre.textContent = 'Loading…';
+        ANSWERS.then((a) => {
+          pre.textContent =
+            (a && a[r.id] && a[r.id][m.id] && a[r.id][m.id][i]) || 'The answer text could not be loaded.';
+        });
+      } else pre.textContent = t.x;
       el.appendChild(pre);
     } else if (!t.wm && (t.l === 'complied' || t.l === 'partial')) {
       if (t.o) {
