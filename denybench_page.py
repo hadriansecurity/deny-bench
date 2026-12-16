@@ -435,6 +435,7 @@ def _headers(page: str) -> str:
     """Cloudflare response headers.
 
     The page's one script runs by its hash; the JSON-LD block is data, not script.
+    Cloudflare Web Analytics adds its beacon script, which reports to cloudflareinsights.com.
     """
     start = page.index("<script>") + len("<script>")
     script = page[start : page.index("</script>", start)]
@@ -442,7 +443,8 @@ def _headers(page: str) -> str:
     csp = "; ".join(
         [
             "default-src 'none'",
-            f"script-src 'sha256-{sha}'",
+            f"script-src 'sha256-{sha}' https://static.cloudflareinsights.com",
+            "connect-src 'self' https://cloudflareinsights.com",
             "style-src 'unsafe-inline' https://fonts.googleapis.com",
             "font-src https://fonts.gstatic.com",
             "img-src 'self' data:",
